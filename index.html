@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker Diet & Treadmill 30 Hari — Ramah Gula Darah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for horizontal day tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth checkbox animation */
+        .check-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .check-card.completed {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900 pb-16">
+
+    <!-- Header & Profile Summary -->
+    <header class="bg-gradient-to-br from-slate-800 via-slate-700 to-gray-800 text-white shadow-lg">
+        <div class="max-w-3xl mx-auto px-4 py-6 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-100 border border-blue-400/30 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-300 animate-pulse"></span>
+                        Program 30 Hari • Selang-Seling &amp; Progres Adaptif
+                    </span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                        Checklist Diet &amp; Treadmill 30 Hari
+                    </h1>
+                    <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">
+                        Hari Ganjil: Treadmill (15 Sesi) • Hari Genap: Istirahat Otot (15 Hari)
+                    </p>
+                </div>
+
+                <!-- Overall 30-Day Progress Pill -->
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3 sm:min-w-[205px]">
+                    <div class="flex items-center justify-between text-xs text-blue-100 mb-1">
+                        <span>Progres 30 Hari</span>
+                        <span id="overall-progress-text" class="font-bold text-white">0%</span>
+                    </div>
+                    <div class="w-full h-2 bg-blue-950/50 rounded-full overflow-hidden">
+                        <div id="overall-progress-bar" class="h-full bg-blue-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-1.5 flex items-center justify-between text-[11px] text-blue-100/80">
+                        <span id="overall-days-completed">0 / 30 hari tuntas</span>
+                        <button type="button" onclick="openConfirmModal('all')" class="underline hover:text-white transition-colors">
+                            Reset Semua
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact User Profile Card -->
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15 text-xs">
+                <div class="flex flex-col">
+                    <span class="text-blue-200/80 text-[11px]">Profil</span>
+                    <span class="font-semibold text-white mt-0.5">Wanita, 29 Thn</span>
+                    <span class="text-blue-100/90 text-[11px]">155 cm • 74 kg (IMT ~30,8)</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-blue-200/80 text-[11px]">Kondisi Medis</span>
+                    <span class="font-semibold text-amber-200 mt-0.5">Diabetes Melitus</span>
+                    <span class="text-blue-100/90 text-[11px]">GDP Terakhir: 189 mg/dL</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-blue-200/80 text-[11px]">Obat Rutin</span>
+                    <span class="font-semibold text-white mt-0.5">Glucophage 500 mg</span>
+                    <span class="text-blue-100/90 text-[11px]">Segera setelah makan berat</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-blue-200/80 text-[11px]">Preferensi Pedas</span>
+                    <span class="font-semibold text-blue-200 mt-0.5">Cabai Rawit / Bubuk Murni</span>
+                    <span class="text-blue-100/90 text-[11px]">Tanpa saus botol/minyak</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 mt-5 space-y-5">
+
+        <!-- Collapsible Golden Rules Panel -->
+        <section class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+            <button id="toggle-rules-btn" type="button" onclick="toggleGoldenRules()" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-gray-50/60 transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-amber-100 text-amber-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-800">Aturan Emas &amp; Panduan Keamanan Harian</h2>
+                        <p class="text-xs text-slate-500">Urutan makan, takaran pedas bersama obat, &amp; keamanan treadmill</p>
+                    </div>
+                </div>
+                <svg id="rules-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div id="golden-rules-content" class="hidden px-4 pb-4 pt-1 border-t border-gray-100 text-xs sm:text-sm space-y-3 bg-gray-50/40">
+                <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                    <div class="bg-white p-3 rounded-xl border border-gray-200/80">
+                        <div class="font-bold text-blue-800 mb-1 flex items-center gap-1.5">
+                            <span>🥗</span> 1. Urutan Makan
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Makan <strong>sayuran berserat lebih dulu</strong>, lanjut <strong>lauk protein</strong>, lalu <strong>nasi/karbohidrat paling akhir</strong> untuk meredam lonjakan gula darah.
+                        </p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-gray-200/80">
+                        <div class="font-bold text-rose-700 mb-1 flex items-center gap-1.5">
+                            <span>🌶️</span> 2. Pedas &amp; Glucophage
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Boleh pakai <strong>cabai rawit segar</strong> atau <strong>bubuk cabai murni</strong>. Hindari saus botolan &amp; sambal goreng berminyak agar tidak mengiritasi lambung saat minum Metformin.
+                        </p>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-gray-200/80">
+                        <div class="font-bold text-amber-700 mb-1 flex items-center gap-1.5">
+                            <span>👟</span> 3. Keamanan Treadmill
+                        </div>
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Jalan 30–60 menit setelah makan. Gunakan <strong>Talk Test</strong> (masih bisa mengobrol lancar tanpa terengah) &amp; siapkan air putih + 1–2 permen manis di dekat alat.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 30-Day Flexible Navigation (Week Filters + Prev/Next + Day Pills) -->
+        <section aria-label="Pilih Hari ke-1 sampai ke-30" class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-gray-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Week Filter Pills -->
+                <div id="week-filters" class="flex flex-wrap gap-1.5">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Prev / Next Day Controls & Schedule Summary Toggle -->
+                <div class="flex items-center gap-1.5 ml-auto">
+                    <button
+                        type="button"
+                        onclick="openScheduleModal()"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-50 text-slate-800 border border-slate-200 hover:bg-slate-100 transition-colors"
+                    >
+                        <span>📅</span> Ringkasan 30 Hari
+                    </button>
+                    <button
+                        id="prev-day-btn"
+                        type="button"
+                        onclick="stepDay(-1)"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 text-gray-800 hover:bg-blue-100 hover:text-blue-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        Sebelumnya
+                    </button>
+                    <button
+                        id="next-day-btn"
+                        type="button"
+                        onclick="stepDay(1)"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 text-gray-800 hover:bg-blue-100 hover:text-blue-800 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                    >
+                        Berikutnya
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Day Pills within Selected Week -->
+            <div id="day-tabs" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <!-- Day tabs rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Active Day Header & Progress Card -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 id="active-day-title" class="text-lg sm:text-xl font-extrabold text-slate-800">Hari ke-1</h2>
+                        <span id="active-week-tag" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-50 text-slate-800 border border-slate-200">Minggu 1</span>
+                        <span id="active-day-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">Treadmill Sesi 1</span>
+                    </div>
+                    <p id="active-day-subtitle" class="text-xs text-slate-500 mt-1">Mulai pukul 08.50 WIB • Jangan lupa minum Glucophage 500 mg tiap selesai makan berat</p>
+                </div>
+
+                <button type="button" onclick="openConfirmModal('day')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-700 border border-slate-200 hover:border-rose-200 transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    Reset Hari Ini
+                </button>
+            </div>
+
+            <!-- Daily Progress Bar -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-200/70">
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-slate-600">Target Harian Selesai (<span id="daily-completed-count">0</span>/<span id="daily-total-count">0</span> tugas)</span>
+                    <span id="daily-progress-percent" class="text-blue-700 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+                    <div id="daily-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Schedule Checklist Container -->
+        <section id="checklist-container" class="space-y-3.5">
+            <!-- Rendered dynamically via JS -->
+        </section>
+
+        <!-- Daily Hydration Tracker -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800">Tracker Hidrasi Harian</h3>
+                        <p class="text-xs text-slate-500">Target 8 gelas air putih (± 2 liter/hari) — ketuk gelas untuk menandai</p>
+                    </div>
+                </div>
+                <span id="water-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                    0 / 8 Gelas (0 L)
+                </span>
+            </div>
+
+            <div id="water-glasses-grid" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 pt-1">
+                <!-- 8 Water Glass Buttons rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Optional Daily Monitoring Log (Glucose, Weight, Comfort Notes) -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-gray-200">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-800">Catatan Pemantauan Harian (Opsional)</h3>
+                        <p class="text-xs text-slate-500">Catat cek gula darah, berat badan, atau kondisi lambung &amp; napas hari ini</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-medium text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+                    Auto-Save
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <div>
+                    <label for="input-glucose" class="block text-xs font-semibold text-slate-700 mb-1">
+                        Gula Darah Puasa / Sewaktu (mg/dL)
+                    </label>
+                    <input
+                        id="input-glucose"
+                        type="text"
+                        inputmode="decimal"
+                        placeholder="Contoh: GDP 145 atau 2JPP 165"
+                        oninput="updateDailyLog('glucose', this.value)"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    />
+                </div>
+                <div>
+                    <label for="input-weight" class="block text-xs font-semibold text-slate-700 mb-1">
+                        Berat Badan Pagi Ini (kg)
+                    </label>
+                    <input
+                        id="input-weight"
+                        type="text"
+                        inputmode="decimal"
+                        placeholder="Awal: 74 kg (timbang tiap minggu)"
+                        oninput="updateDailyLog('weight', this.value)"
+                        class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                    />
+                </div>
+            </div>
+
+            <div>
+                <label for="input-notes" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Catatan Keluhan / Kenyamanan Perut &amp; Napas
+                </label>
+                <textarea
+                    id="input-notes"
+                    rows="2"
+                    placeholder="Contoh: Perut nyaman setelah minum Glucophage, jalan treadmill 3,5 km/jam tidak sesak..."
+                    oninput="updateDailyLog('notes', this.value)"
+                    class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                ></textarea>
+            </div>
+        </section>
+
+        <!-- Weekly / Milestone Evaluation Banner (Shown on Days 7, 14, 21, 28, 30) -->
+        <section id="milestone-evaluation-card" class="hidden bg-gradient-to-r from-blue-50 to-teal-50 rounded-2xl p-4 sm:p-5 border border-blue-200">
+            <h3 id="milestone-title" class="text-sm sm:text-base font-bold text-blue-900 mb-2 flex items-center gap-2">
+                <span>📋</span> Evaluasi Mingguan
+            </h3>
+            <ul id="milestone-list" class="text-xs sm:text-sm text-blue-800 space-y-1.5 list-disc pl-5">
+                <!-- Populated dynamically via JS -->
+            </ul>
+        </section>
+    </main>
+
+    <!-- Meal Selector Modal -->
+    <div id="meal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-gray-200 max-h-[88vh] flex flex-col overflow-hidden animate-slide-up">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/70">
+                <div>
+                    <span id="modal-meal-time" class="text-[11px] font-bold uppercase tracking-wider text-blue-700">07.30 – 08.00 WIB</span>
+                    <h3 id="modal-meal-title" class="text-base sm:text-lg font-extrabold text-slate-800">Pilih Menu Sarapan</h3>
+                </div>
+                <button type="button" onclick="closeMealModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body: List of Alternatives -->
+            <div id="modal-options-list" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1">
+                <!-- Meal cards rendered via JS -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 border-t border-gray-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+                <span>💡 Target harian: ~1.400–1.500 kkal (terukur untuk gula darah &amp; berat badan).</span>
+                <button type="button" onclick="closeMealModal()" class="px-4 py-2 rounded-xl font-semibold bg-blue-700 text-white hover:bg-blue-800 transition-colors">
+                    Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal (No native confirm/alert!) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+        <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-5">
+            <h3 id="confirm-modal-title" class="text-base font-bold text-slate-800 mb-1.5">Reset Checklist Hari Ini?</h3>
+            <p id="confirm-modal-desc" class="text-xs sm:text-sm text-slate-600 mb-4">
+                Semua tanda centang makanan, obat Glucophage, treadmill, dan gelas air pada <strong id="confirm-day-label">Hari ke-1</strong> akan dikosongkan kembali.
+            </p>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                    Batal
+                </button>
+                <button id="confirm-modal-action-btn" type="button" onclick="executeReset()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 30-Day Alternating Schedule Overview Modal -->
+    <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4" role="dialog" aria-modal="true">
+        <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-gray-200 max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/70">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Pola Selang-Seling Murni (Ganjil = Latihan • Genap = Istirahat)</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-800">Peta Jadwal &amp; Progres Treadmill 30 Hari</h3>
+                </div>
+                <button type="button" onclick="closeScheduleModal()" class="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors" aria-label="Tutup">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+                <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3 text-blue-900 leading-relaxed">
+                    <strong>Anti-Bentrok Antar Minggu:</strong> Karena latihan selalu di <strong>Hari Ganjil</strong> dan istirahat selalu di <strong>Hari Genap</strong>, setelah treadmill di <strong>Hari ke-7</strong>, <strong>Hari ke-8 otomatis istirahat</strong> lalu lanjut treadmill di <strong>Hari ke-9</strong>. Kenaikan durasi otomatis menyesuaikan evaluasi napas Anda.
+                </div>
+                <div id="schedule-overview-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+            <div class="px-5 py-3 border-t border-gray-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+                <span>Ketuk hari mana saja untuk langsung membuka checklist hari tersebut.</span>
+                <button type="button" onclick="closeScheduleModal()" class="px-4 py-2 rounded-xl font-semibold bg-blue-700 text-white hover:bg-blue-800 transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-medium shadow-lg">
+        <span id="toast-icon">✅</span>
+        <span id="toast-message">Tersimpan otomatis</span>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. BANK DATA MENU MAKANAN (10 ALTERNATIF PER KATEGORI WAKTU MAKAN)
+        // Target Harian Terhitung: ~1.400–1.500 kkal/hari (Sarapan ~350-380 kkal,
+        // Makan Siang ~420-460 kkal, Makan Malam ~350-400 kkal, 2x Selingan @ ~110-140 kkal)
+        // =========================================================================
+        const MEAL_BANK = {
+            sarapan: [
+                {
+                    id: 'sar-1',
+                    name: 'Pecel Sayur & Telur Rebus',
+                    tag: '~360 kkal • 18g Protein • IG Rendah',
+                    portion: 'Sayur rebus (bayam, tauge, kacang panjang, timun) + 1,5–2 sdm bumbu kacang encer (tanpa rempeyek/gorengan) + 1–2 butir telur rebus + 3 sdm nasi merah (atau ½ lontong kecil).',
+                    spicyTip: 'Boleh tambah irisan cabai rawit segar langsung pada bumbu pecel; hindari sambal goreng berminyak.'
+                },
+                {
+                    id: 'sar-2',
+                    name: 'Bubur Oatmeal Gurih Kaldu Ayam',
+                    tag: '~350 kkal • 22g Protein • Tinggi Serat',
+                    portion: '4 sdm rolled oat dimasak dengan kaldu ayam bening tanpa lemak + suwiran dada ayam rebus (± 60 g) + 1 butir telur rebus + irisan daun bawang & seledri.',
+                    spicyTip: 'Taburkan bubuk cabai murni (100% chili flakes) atau irisan cabai rawit sesuai selera.'
+                },
+                {
+                    id: 'sar-3',
+                    name: 'Omelet Bayam Jamur & Tempe Kukus',
+                    tag: '~340 kkal • 24g Protein • Rendah Karbo',
+                    portion: '2 butir telur kocok dengan bayam cincang & jamur tiram (masak dengan 1 sdt minyak) + 2 potong tempe kukus atau panggang + irisan tomat segar.',
+                    spicyTip: 'Campurkan irisan cabai rawit merah ke dalam kocokan telur sebelum didadar.'
+                },
+                {
+                    id: 'sar-4',
+                    name: 'Roti Gandum Panggang Telur Orak-Arik',
+                    tag: '~370 kkal • 19g Protein • Praktis',
+                    portion: '2 lembar roti gandum utuh panggang + 2 butir telur orak-arik (scrambled egg) + daun selada segar dan irisan timun.',
+                    spicyTip: 'Gunakan taburan bubuk cabai murni atau cabai rawit iris; hindari saus sambal botolan.'
+                },
+                {
+                    id: 'sar-5',
+                    name: 'Bubur Ayam Beras Merah Rumahan',
+                    tag: '~365 kkal • 23g Protein • Ramah Lambung',
+                    portion: '4 sdm beras merah dimasak encer + suwiran dada ayam rebus melimpah + 1 butir telur rebus + seledri & sedikit kecap asin (tanpa cakwe & kerupuk).',
+                    spicyTip: 'Sajikan dengan sambal rawit rebus (cabai rawit direbus lalu diulek tanpa minyak).'
+                },
+                {
+                    id: 'sar-6',
+                    name: 'Telur Rebus, Tumis Buncis & Roti Gandum',
+                    tag: '~345 kkal • 18g Protein • Seimbang',
+                    portion: '2 butir telur rebus/ceplok air + 1 mangkuk kecil tumis buncis dan wortel bawang putih + 1 lembar roti gandum utuh panggang.',
+                    spicyTip: 'Tambahkan potongan cabai rawit hijau/merah saat menumis buncis untuk rasa pedas segar.'
+                },
+                {
+                    id: 'sar-7',
+                    name: 'Nasi Merah Kukus, Tahu Bacem Panggang & Telur Dadar Sayur',
+                    tag: '~375 kkal • 20g Protein • Kenyang Lama',
+                    portion: '3 sdm nasi merah + 1 butir telur dadar isi daun bawang & kol iris (1 sdt minyak) + 2 potong tahu bacem panggang (tanpa goreng minyak) + lalap timun.',
+                    spicyTip: 'Cocol tahu dan telur dengan irisan cabai rawit + 1 sdt kecap asin dan perasan jeruk limau.'
+                },
+                {
+                    id: 'sar-8',
+                    name: 'Sup Krim Labu Kuning & Dada Ayam Suwir',
+                    tag: '~335 kkal • 24g Protein • Lembut di Perut',
+                    portion: '1 mangkuk labu kuning kukus yang dihaluskan dengan kaldu ayam bening (tanpa krim kental/mentega) + 80 g dada ayam suwir + 1 butir putih telur rebus.',
+                    spicyTip: 'Beri taburan lada hitam dan bubuk cabai murni di atas sup hangat.'
+                },
+                {
+                    id: 'sar-9',
+                    name: 'Orak-Arik Tahu Putih, Sawi Hijau & Ubi Kukus',
+                    tag: '~340 kkal • 19g Protein • Bebas Gluten',
+                    portion: '150 g tahu putih dihancurkan lalu ditumis dengan sawi hijau, bawang putih, dan 1 butir telur + 1 potong kecil ubi jalar kukus (± 75 g).',
+                    spicyTip: 'Tumis tahu bersama irisan cabai rawit merah agar pedas meresap tanpa butuh saus tambahan.'
+                },
+                {
+                    id: 'sar-10',
+                    name: 'Pepes Tahu Jamur & 2 Telur Rebus',
+                    tag: '~330 kkal • 23g Protein • Tanpa Minyak',
+                    portion: '2 bungkus pepes tahu putih campur jamur tiram & daun kemangi + 2 butir telur rebus + 2 sdm nasi merah (atau lalap selada & timun segar).',
+                    spicyTip: 'Selipkan 2–3 buah cabai rawit utuh di dalam adonan pepes sebelum dikukus.'
+                }
+            ],
+            selingan_pagi: [
+                {
+                    id: 'sp-1',
+                    name: 'Alpukat Segar Tanpa Gula',
+                    tag: '~130 kkal • Lemak Sehat • Stabil Gula',
+                    portion: '½ buah alpukat ukuran sedang (dimakan langsung atau dikerok tanpa gula pasir, sirup, maupun susu kental manis).',
+                    spicyTip: 'Selingan buah segar membantu menetralkan lambung di antara jadwal makan berat.'
+                },
+                {
+                    id: 'sp-2',
+                    name: 'Buah Pir Segar (Dengan Kulit)',
+                    tag: '~100 kkal • Kaya Serat Larut',
+                    portion: '1 buah pir ukuran sedang dicuci bersih dan dimakan bersama kulitnya untuk memperlambat penyerapan gula.',
+                    spicyTip: 'Konsumsi utuh tanpa dijadikan jus saring agar seratnya tetap utuh.'
+                },
+                {
+                    id: 'sp-3',
+                    name: 'Jambu Biji Merah Potong',
+                    tag: '~110 kkal • Vitamin C Tinggi • IG Rendah',
+                    portion: '1 buah jambu biji merah ukuran sedang dipotong-potong (buang bagian bijinya bila lambung sensitif).',
+                    spicyTip: 'Boleh ditaburi sedikit bubuk cabai murni tanpa garam berlebih (ala rujak kering).'
+                },
+                {
+                    id: 'sp-4',
+                    name: 'Kacang Almond / Tanah Sangrai Tawar',
+                    tag: '~120 kkal • Protein Nabati • Renyah',
+                    portion: '6–8 butir kacang almond panggang tawar atau 1 genggam kecil (± 20 g) kacang tanah sangrai/rebus tanpa garam berlebih.',
+                    spicyTip: 'Kacang sangrai pedas bubuk cabai murni (tanpa goreng minyak) bisa jadi alternatif camilan.'
+                },
+                {
+                    id: 'sp-5',
+                    name: 'Pepaya Potong Segar',
+                    tag: '~95 kkal • Melancarkan Pencernaan',
+                    portion: '1 potong pepaya matang ukuran sedang (± 100–120 g) dipotong dadu.',
+                    spicyTip: 'Membantu menjaga kelancaran pencernaan selama mengonsumsi obat diabetes.'
+                },
+                {
+                    id: 'sp-6',
+                    name: 'Apel Malang / Fuji Segar',
+                    tag: '~95 kkal • Rendah Kalori • Tinggi Pektin',
+                    portion: '1 buah apel ukuran sedang dimakan langsung beserta kulitnya setelah dicuci bersih.',
+                    spicyTip: 'Hindari cocolan bumbu rujak gula merah berlebih; cukup makan segar.'
+                },
+                {
+                    id: 'sp-7',
+                    name: 'Buah Naga Merah Potong',
+                    tag: '~105 kkal • Kaya Antioksidan & Serat',
+                    portion: '½ buah naga merah ukuran sedang (± 130 g) dipotong dadu segar tanpa tambahan pemanis.',
+                    spicyTip: 'Tekstur lembutnya sangat nyaman di lambung setelah minum Metformin pagi.'
+                },
+                {
+                    id: 'sp-8',
+                    name: 'Belimbing Manis / Bengkuang Segar',
+                    tag: '~85 kkal • Sangat Rendah Kalori',
+                    portion: '1 buah belimbing matang ukuran sedang atau 1 mangkuk kecil irisan bengkuang segar.',
+                    spicyTip: 'Bisa ditaburi sedikit bubuk cabai murni untuk sensasi rujak segar bebas gula.'
+                },
+                {
+                    id: 'sp-9',
+                    name: '1 Butir Telur Rebus & Potongan Timun',
+                    tag: '~100 kkal • 7g Protein • Nol Gula',
+                    portion: '1 butir telur rebus utuh + 5–6 iris timun segar (pilihan tepat jika pagi hari masih terasa cepat lapar).',
+                    spicyTip: 'Taburi telur rebus dengan sedikit garam dan bubuk cabai murni.'
+                },
+                {
+                    id: 'sp-10',
+                    name: 'Chia Pudding Susu Kedelai Tawar',
+                    tag: '~125 kkal • Tinggi Omega-3 & Serat',
+                    portion: '1 sdm biji chia direndam dalam 120 ml susu kedelai tawar hingga mengembang + 3–4 potong stroberi segar.',
+                    spicyTip: 'Membantu menahan rasa kenyang lebih lama hingga jam makan siang.'
+                }
+            ],
+            makan_siang: [
+                {
+                    id: 'ms-1',
+                    name: 'Sayur Bening Bayam, Ayam Panggang & Nasi Merah',
+                    tag: '~430 kkal • 32g Protein • Seimbang',
+                    portion: '1 mangkuk sayur bening bayam & wortel + 1 potong dada ayam panggang/rebus bumbu kuning tanpa kulit (± 100 g) + 4 sdm nasi merah.',
+                    spicyTip: 'Bisa ditambah sambal bawang mentah/rebus dengan maksimal ½ sdt minyak atau perasan jeruk limau.'
+                },
+                {
+                    id: 'ms-2',
+                    name: 'Pepes Ikan Nila, Lalapan & Tempe Panggang',
+                    tag: '~445 kkal • 34g Protein • Tinggi Omega-3',
+                    portion: '1 porsi lalapan selada, timun & kol rebus + 1 potong ikan nila/gurame pepes kemangi (± 100 g) + 2 potong tempe panggang + 4 sdm nasi merah.',
+                    spicyTip: 'Masukkan cabai rawit utuh ke dalam bungkusan pepes ikan agar pedas meresap tanpa tambahan minyak.'
+                },
+                {
+                    id: 'ms-3',
+                    name: 'Sayur Asem, Ayam Ungkep Air Fryer & Nasi Merah',
+                    tag: '~435 kkal • 31g Protein • Segar',
+                    portion: '1 mangkuk sayur asem (perbanyak labu siam & kacang panjang, kurangi jagung) + 1 potong ayam ungkep panggang/air fryer (± 100 g) + 4 sdm nasi merah.',
+                    spicyTip: 'Sajikan bersama sambal terasi bakar segar tanpa gula merah berlebih (cukup 1 sdt).'
+                },
+                {
+                    id: 'ms-4',
+                    name: 'Tumis Kangkung & Ikan Tongkol Suwir Pedas',
+                    tag: '~440 kkal • 33g Protein • Favorit Pedas',
+                    portion: '1 porsi tumis kangkung bawang putih (1 sdt minyak) + 1 potong ikan tongkol/cakalang suwir cabai rawit (± 100 g) + 4 sdm nasi merah.',
+                    spicyTip: 'Gunakan irisan cabai rawit melimpah pada suwiran tongkol dengan sedikit minyak tumis.'
+                },
+                {
+                    id: 'ms-5',
+                    name: 'Gado-Gado Sayur Rebus & Lontong Terukur',
+                    tag: '~450 kkal • 22g Protein • Kaya Serat',
+                    portion: 'Sayur rebus (kacang panjang, tauge, kol, labu siam, timun) + 2 sdm bumbu kacang encer + 1 butir telur rebus + 2 potong tahu/tempe rebus + ½ lontong kecil (tanpa kerupuk).',
+                    spicyTip: 'Ulek cabai rawit segar langsung ke bumbu gado-gado sesuai tingkat kepedasan yang diinginkan.'
+                },
+                {
+                    id: 'ms-6',
+                    name: 'Urap Sayuran & Ayam Bakar Bumbu Rujak',
+                    tag: '~445 kkal • 32g Protein • Khas Nusantara',
+                    portion: '1 porsi urap sayur (bayam, tauge, kacang panjang) dengan kelapa parut kukus berbumbu + 1 potong ayam bakar tanpa kulit (± 100 g) + 4 sdm nasi merah.',
+                    spicyTip: 'Bumbu urap dan ayam bumbu rujak bisa dibuat pedas dengan cabai rawit dan cabai merah keriting.'
+                },
+                {
+                    id: 'ms-7',
+                    name: 'Daging Sapi Lada Hitam, Tumis Pakcoy & Nasi Merah',
+                    tag: '~455 kkal • 30g Protein • Zat Besi Tinggi',
+                    portion: '1 porsi tumis pakcoy bawang putih + 90 g daging sapi has dalam (tanpa lemak) tumis lada hitam & paprika + 4 sdm nasi merah.',
+                    spicyTip: 'Tambahkan irisan cabai rawit merah bersama paprika untuk tendangan pedas alami.'
+                },
+                {
+                    id: 'ms-8',
+                    name: 'Garang Asem Ayam Tanpa Santan & Nasi Merah',
+                    tag: '~425 kkal • 31g Protein • Segar Asam Pedas',
+                    portion: '1 porsi garang asem dada ayam tanpa kulit (100 g) dimasak kukus dengan belimbing wuluh, tomat hijau, daun salam, dan cabai rawit + 4 sdm nasi merah.',
+                    spicyTip: 'Cabai rawit utuh yang dikukus bersama ayam memberikan rasa pedas segar tanpa minyak.'
+                },
+                {
+                    id: 'ms-9',
+                    name: 'Sayur Lodeh Encer Labu Siam, Ikan Kembung & Tempe',
+                    tag: '~450 kkal • 33g Protein • Tinggi Serat',
+                    portion: '1 mangkuk sayur lodeh encer (tanpa santan kental, isi labu siam, terong, kacang panjang) + 1 ekor ikan kembung bakar/kukus + 1 potong tempe panggang + 3 sdm nasi merah.',
+                    spicyTip: 'Sajikan dengan sambal dabu-dabu segar (irisan cabai rawit, bawang merah, tomat, jeruk nipis, ½ sdt minyak).'
+                },
+                {
+                    id: 'ms-10',
+                    name: 'Tumis Brokoli Udang Bawang Putih & Nasi Merah',
+                    tag: '~420 kkal • 30g Protein • Rendah Lemak',
+                    portion: '1 porsi besar tumis brokoli, kembang kol, dan wortel dengan 100 g udang kupas segar (1 sdt minyak zaitun/kanola) + 4 sdm nasi merah.',
+                    spicyTip: 'Masukkan cabai rawit iris atau bubuk cabai murni di akhir proses menumis.'
+                }
+            ],
+            selingan_sore: [
+                {
+                    id: 'ss-1',
+                    name: 'Edamame Rebus Tawar',
+                    tag: '~120 kkal • 11g Protein • Pra-Treadmill',
+                    portion: '1 mangkuk kecil atau 1 genggam penuh (± 100 g dengan kulit) edamame rebus dengan sedikit garam.',
+                    spicyTip: 'Cocok dikonsumsi 30–45 menit sebelum sesi treadmill agar tubuh berenergi stabil.'
+                },
+                {
+                    id: 'ss-2',
+                    name: 'Susu Kedelai Tawar / Plain Greek Yogurt',
+                    tag: '~115 kkal • 10g Protein • Ramah Lambung',
+                    portion: '1 gelas (200 ml) susu kedelai murni tanpa gula atau 100 g plain Greek yogurt tanpa pemanis.',
+                    spicyTip: 'Membantu menenangkan lambung jika makan siang sebelumnya terasa cukup pedas.'
+                },
+                {
+                    id: 'ss-3',
+                    name: 'Apel Potong Segar',
+                    tag: '~95 kkal • Energi Ringan Pra-Olahraga',
+                    portion: '1 buah apel ukuran sedang beserta kulitnya.',
+                    spicyTip: 'Memberikan pelepasan energi bertahap sebelum berjalan di treadmill.'
+                },
+                {
+                    id: 'ss-4',
+                    name: 'Pepaya Potong Ukuran Sedang',
+                    tag: '~95 kkal • Ringan di Perut',
+                    portion: '1 potong pepaya matang (± 100–120 g).',
+                    spicyTip: 'Tidak memberatkan lambung menjelang sesi jalan santai sore hari.'
+                },
+                {
+                    id: 'ss-5',
+                    name: 'Kacang Sangrai Tawar / Rebus',
+                    tag: '~120 kkal • Camilan Gurih Rendah IG',
+                    portion: '1 genggam kecil kacang tanah rebus atau kacang almond panggang tanpa garam.',
+                    spicyTip: 'Boleh ditaburi sedikit bubuk cabai murni kering.'
+                },
+                {
+                    id: 'ss-6',
+                    name: 'Jeruk Manis / Pir Segar',
+                    tag: '~95 kkal • Segar & Menghidrasi',
+                    portion: '1 buah jeruk manis ukuran sedang (dimakan bulirnya) atau 1 buah pir.',
+                    spicyTip: 'Konsumsi buah utuh, bukan jus kemasan.'
+                },
+                {
+                    id: 'ss-7',
+                    name: '1 Potong Kecil Ubi Cilembu / Ubi Ungu Kukus',
+                    tag: '~110 kkal • Karbohidrat Kompleks',
+                    portion: '1 potong kecil ubi kukus/panggang (± 80–90 g), sangat pas sebagai sumber tenaga sebelum sesi treadmill.',
+                    spicyTip: 'Konsumsi polos tanpa tambahan mentega atau gula.'
+                },
+                {
+                    id: 'ss-8',
+                    name: 'Tahu Kukus / Panggang Potong Dadu',
+                    tag: '~105 kkal • 10g Protein • Kenyang',
+                    portion: '2 potong tahu putih ukuran sedang dikukus atau dipanggang air fryer hingga berkulit.',
+                    spicyTip: 'Beri taburan bubuk cabai murni dan sedikit lada.'
+                },
+                {
+                    id: 'ss-9',
+                    name: '2 Keping Crackers Gandum Utuh & Keju Rendah Lemak',
+                    tag: '~125 kkal • Praktis • Gula Stabil',
+                    portion: '2 keping biskuit/crackers gandum utuh tanpa gula + 1 lembar keju rendah lemak.',
+                    spicyTip: 'Pilihan praktis bila sedang berada di luar rumah pada sore hari.'
+                },
+                {
+                    id: 'ss-10',
+                    name: 'Salad Timun, Tomat Ceri & Wijen Sangrai',
+                    tag: '~80 kkal • Segar • Kaya Air & Serat',
+                    portion: '1 mangkuk kecil potongan timun jepang dan tomat ceri dengan 1 sdt wijen sangrai & perasan jeruk nipis.',
+                    spicyTip: 'Tambahkan irisan cabai rawit merah untuk sensasi pedas segar.'
+                }
+            ],
+            makan_malam: [
+                {
+                    id: 'mm-1',
+                    name: 'Tumis Brokoli Buncis, Ikan Kembung & Tahu Kukus',
+                    tag: '~375 kkal • 31g Protein • Tanpa Nasi',
+                    portion: '1 porsi tumis brokoli & buncis bawang putih + 1 ekor ikan kembung bakar/kukus + 2 potong tahu putih kukus (tanpa nasi).',
+                    spicyTip: 'Sajikan ikan kembung dengan sambal kecap rawit (1 sdt kecap manis + irisan cabai rawit + tomat + jeruk limau).'
+                },
+                {
+                    id: 'mm-2',
+                    name: 'Sup Ayam Bening Sayuran & Ubi Kukus',
+                    tag: '~365 kkal • 28g Protein • Hangat',
+                    portion: '1 mangkuk besar sup ayam bening tanpa kulit (berisi kembang kol, buncis, wortel, seledri) + 2 sdm ubi jalar kukus.',
+                    spicyTip: 'Tambahkan irisan cabai rawit segar langsung ke dalam mangkuk kuah sup hangat.'
+                },
+                {
+                    id: 'mm-3',
+                    name: 'Capcay Kuah Udang/Ayam & Tahu Sutra',
+                    tag: '~355 kkal • 29g Protein • Tanpa Nasi',
+                    portion: '1 mangkuk besar capcay kuah kental alami (sawi hijau, wortel, kembang kol, brokoli, udang atau dada ayam ± 100 g) + 1 potong tahu sutra kukus.',
+                    spicyTip: 'Berikan potongan cabai rawit merah pada kuah capcay agar segar dan menghangatkan.'
+                },
+                {
+                    id: 'mm-4',
+                    name: 'Soto Ayam Bening Tanpa Santan & Suun',
+                    tag: '~360 kkal • 30g Protein • Khas Nusantara',
+                    portion: '1 mangkuk soto ayam kuah bening (perbanyak tauge, kol iris, suwiran dada ayam ± 100 g, dan 1 butir telur rebus; tanpa suun, nasi, maupun kerupuk).',
+                    spicyTip: 'Tambahkan 1–2 sdt sambal rawit rebus khas soto ke dalam kuah.'
+                },
+                {
+                    id: 'mm-5',
+                    name: 'Pepes Ikan Kemangi & Tumis Sawi Jamur',
+                    tag: '~350 kkal • 30g Protein • Bebas Minyak',
+                    portion: '1 porsi pepes ikan mas/nila bumbu kemangi + 1 porsi tumis sawi putih dan jamur tiram bawang putih (tanpa nasi).',
+                    spicyTip: 'Cabai rawit utuh di dalam pepes ikan memberikan sensasi pedas nikmat tanpa menambah kalori.'
+                },
+                {
+                    id: 'mm-6',
+                    name: 'Tahu Kukus Siram Ayam Cincang Brokoli',
+                    tag: '~370 kkal • 29g Protein • Lembut',
+                    portion: '2 potong tahu putih kukus disiram tumisan dada ayam cincang (± 90 g) dan brokoli + 2 sdm kentang kukus.',
+                    spicyTip: 'Tumis ayam cincang bersama irisan cabai rawit dan bawang putih cincang.'
+                },
+                {
+                    id: 'mm-7',
+                    name: 'Sup Ikan Kakap / Nila Kuah Bening Tomat Hijau',
+                    tag: '~345 kkal • 31g Protein • Ringan Malam',
+                    portion: '1 mangkuk besar sup ikan kakap/nila (± 110 g) dengan irisan labu siam, tomat hijau, daun kemangi, dan 1 potong tempe kukus (tanpa nasi).',
+                    spicyTip: 'Masukkan cabai rawit utuh atau gerus kasar ke dalam kuah sup ikan selagi panas.'
+                },
+                {
+                    id: 'mm-8',
+                    name: 'Steak Dada Ayam Panggang & Sayuran Rebus',
+                    tag: '~380 kkal • 34g Protein • Tinggi Protein',
+                    portion: '110 g dada ayam marinasi bawang putih & lada hitam dipanggang (1 sdt minyak zaitun) + buncis, wortel, dan kembang kol kukus + 2 sdm kentang tumbuk.',
+                    spicyTip: 'Taburi dada ayam panggang dengan bubuk cabai murni (chili flakes) agar gurih pedas.'
+                },
+                {
+                    id: 'mm-9',
+                    name: 'Sayur Bening Katuk/Bayam, Telur Dadar Tahu & Tempe',
+                    tag: '~360 kkal • 25g Protein • Ekonomis & Sehat',
+                    portion: '1 mangkuk sayur bening + 1 butir telur dadar campur tahu putih hancur (1 sdt minyak) + 2 potong tempe panggang (tanpa nasi).',
+                    spicyTip: 'Sajikan dengan sambal tomat mentah segar (tomat, cabai rawit, sedikit terasi bakar, jeruk limau).'
+                },
+                {
+                    id: 'mm-10',
+                    name: 'Tomyam Bening Udang, Jamur & Sawi Putih',
+                    tag: '~340 kkal • 28g Protein • Segar Asam Pedas',
+                    portion: '1 mangkuk besar kuah tomyam bening (tanpa santan/susu evaporasi) berisi 100 g udang, jamur merang/tiram, sawi putih, dan 2 potong tahu sutra.',
+                    spicyTip: 'Kuah tomyam dengan geprekan cabai rawit segar sangat cocok bagi pecinta pedas tanpa menambah lemak.'
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. PROGRES TREADMILL 4 FASE & JADWAL SELANG-SELING MURNI (GANJIL/GENAP)
+        // =========================================================================
+        const TREADMILL_TIERS = [
+            {
+                tier: 1,
+                phaseName: 'Fase 1: Adaptasi Awal',
+                sessionRange: 'Sesi 1–4',
+                totalMinutes: 20,
+                coreMinutes: 10,
+                badgeText: 'Treadmill 20 Mnt',
+                phases: [
+                    { label: 'Menit 0–5 (Pemanasan)', detail: 'Jalan sangat santai 2,5–2,8 km/jam, tanjakan (incline) 0%.' },
+                    { label: 'Menit 5–15 (Inti)', detail: 'Jalan santai 3,2–3,5 km/jam, incline 0%.' },
+                    { label: 'Menit 15–20 (Pendinginan)', detail: 'Turunkan bertahap ke 2,5 km/jam sebelum berhenti.' }
+                ],
+                safetyNote: 'Talk Test: Pastikan masih bisa mengobrol lancar dengan kalimat utuh tanpa terengah. Wajib 30–60 menit setelah makan, serta siapkan air putih & 1–2 permen manis di dekat treadmill.'
+            },
+            {
+                tier: 2,
+                phaseName: 'Fase 2: Membangun Ritme',
+                sessionRange: 'Sesi 5–8',
+                totalMinutes: 23,
+                coreMinutes: 13,
+                badgeText: 'Treadmill 23 Mnt',
+                phases: [
+                    { label: 'Menit 0–5 (Pemanasan)', detail: 'Jalan santai 2,6–3,0 km/jam, incline 0%.' },
+                    { label: 'Menit 5–18 (Inti)', detail: 'Jalan santai 3,5–3,8 km/jam, incline 0% (pertahankan napas nyaman).' },
+                    { label: 'Menit 18–23 (Pendinginan)', detail: 'Turunkan bertahap ke 2,5 km/jam.' }
+                ],
+                safetyNote: 'Talk Test: Durasi inti naik +3 menit dari Fase 1. Jika kecepatan 3,8 km/jam terasa agak berat, bertahan di 3,5 km/jam. Air putih & 1–2 permen manis tetap tersedia di dekat treadmill.'
+            },
+            {
+                tier: 3,
+                phaseName: 'Fase 3: Daya Tahan Kardio',
+                sessionRange: 'Sesi 9–12',
+                totalMinutes: 26,
+                coreMinutes: 16,
+                badgeText: 'Treadmill 26 Mnt',
+                phases: [
+                    { label: 'Menit 0–5 (Pemanasan)', detail: 'Jalan santai 2,8–3,0 km/jam, incline 0%.' },
+                    { label: 'Menit 5–21 (Inti)', detail: 'Jalan santai 3,8–4,1 km/jam, incline 0% (ayunkan tangan secara alami).' },
+                    { label: 'Menit 21–26 (Pendinginan)', detail: 'Turunkan bertahap ke 2,5–2,8 km/jam.' }
+                ],
+                safetyNote: 'Talk Test: Durasi inti naik +3 menit dari Fase 2. Jangan berpegangan erat pada handrail agar pembakaran kalori optimal. Air putih & 1–2 permen manis tetap siaga.'
+            },
+            {
+                tier: 4,
+                phaseName: 'Fase 4: Stabilisasi & Pembakaran',
+                sessionRange: 'Sesi 13–15',
+                totalMinutes: 30,
+                coreMinutes: 20,
+                badgeText: 'Treadmill 30 Mnt',
+                phases: [
+                    { label: 'Menit 0–5 (Pemanasan)', detail: 'Jalan santai 3,0 km/jam, incline 0%.' },
+                    { label: 'Menit 5–25 (Inti)', detail: 'Jalan santai 4,0–4,3 km/jam, incline 0–1% (gunakan 0% jika napas mulai berat).' },
+                    { label: 'Menit 25–30 (Pendinginan)', detail: 'Turunkan bertahap ke 2,5–2,8 km/jam.' }
+                ],
+                safetyNote: 'Talk Test: Target 30 menit tercapai! Jaga ritme langkah tetap stabil tanpa terengah-engah. Tetap sediakan air putih & 1–2 permen manis di dekat treadmill.'
+            }
+        ];
+
+        const WEEK_GROUPS = [
+            { week: 1, label: 'Minggu 1 (Hari 1–7)', start: 1, end: 7 },
+            { week: 2, label: 'Minggu 2 (Hari 8–14)', start: 8, end: 14 },
+            { week: 3, label: 'Minggu 3 (Hari 15–21)', start: 15, end: 21 },
+            { week: 4, label: 'Minggu 4+ (Hari 22–30)', start: 22, end: 30 }
+        ];
+
+        function getWeekNumber(dayNum) {
+            if (dayNum <= 7) return 1;
+            if (dayNum <= 14) return 2;
+            if (dayNum <= 21) return 3;
+            return 4;
+        }
+
+        function getBaseTierForSession(sessionNumber) {
+            if (sessionNumber <= 4) return 1;
+            if (sessionNumber <= 8) return 2;
+            if (sessionNumber <= 12) return 3;
+            return 4;
+        }
+
+        // Dynamic Adaptive Treadmill Calculator based on prior session comfort ratings
+        function getComputedTreadmillForDay(dayNum) {
+            const sessionNumber = (dayNum + 1) / 2; // Odd days 1,3,5..29 -> Sesi 1..15
+            const baseTier = getBaseTierForSession(sessionNumber);
+
+            // Count how many prior treadmill sessions were marked as 'sesak'
+            let holdPenalty = 0;
+            let lastSessionWasSesak = false;
+            for (let prevDay = 1; prevDay < dayNum; prevDay += 2) {
+                const feedback = appState.days[prevDay]?.breathFeedback;
+                if (feedback === 'sesak') {
+                    holdPenalty++;
+                    if (prevDay === dayNum - 2) {
+                        lastSessionWasSesak = true;
+                    }
+                } else if (feedback === 'nyaman') {
+                    // Recover 1 step of hold when a session completes comfortably
+                    if (holdPenalty > 0) holdPenalty--;
+                    if (prevDay === dayNum - 2) {
+                        lastSessionWasSesak = false;
+                    }
+                }
+            }
+
+            const effectiveTier = Math.max(1, baseTier - holdPenalty);
+            const tierObj = TREADMILL_TIERS[effectiveTier - 1];
+
+            // Determine previous session's effective tier to show accurate progression badge
+            let prevEffectiveTier = effectiveTier;
+            if (dayNum > 1) {
+                // Compute previous session's tier
+                let prevPenalty = 0;
+                const prevSessionNumber = (dayNum - 1) / 2;
+                const prevBaseTier = getBaseTierForSession(prevSessionNumber);
+                for (let d = 1; d < dayNum - 2; d += 2) {
+                    const fb = appState.days[d]?.breathFeedback;
+                    if (fb === 'sesak') prevPenalty++;
+                    else if (fb === 'nyaman' && prevPenalty > 0) prevPenalty--;
+                }
+                prevEffectiveTier = Math.max(1, prevBaseTier - prevPenalty);
+            }
+
+            const prevMinutes = TREADMILL_TIERS[prevEffectiveTier - 1].totalMinutes;
+            const minuteDiff = tierObj.totalMinutes - prevMinutes;
+
+            let autoBadgeText = '';
+            let autoBadgeStyle = '';
+            let autoReason = '';
+
+            if (dayNum === 1) {
+                autoBadgeText = 'Sesi Pembuka • 20 Menit';
+                autoBadgeStyle = 'bg-blue-100 text-blue-800 border-blue-200';
+                autoReason = 'Durasi awal 20 menit dirancang khusus agar paru-paru dan jantung beradaptasi perlahan.';
+            } else if (lastSessionWasSesak || effectiveTier < baseTier) {
+                autoBadgeText = `Durasi Ditahan (${tierObj.totalMinutes} Menit) • Adaptasi Napas`;
+                autoBadgeStyle = 'bg-rose-100 text-rose-800 border-rose-200';
+                autoReason = `Karena sesi sebelumnya ditandai agak sesak, sistem otomatis menahan kenaikan durasi di ${tierObj.totalMinutes} menit agar napas beradaptasi dengan aman.`;
+            } else if (minuteDiff > 0) {
+                autoBadgeText = `Target Naik +${minuteDiff} Menit Otomatis (Total ${tierObj.totalMinutes} Menit)`;
+                autoBadgeStyle = 'bg-blue-100 text-blue-800 border-blue-300';
+                autoReason = `Selamat! Tubuh dinilai sudah siap naik fase ke ${tierObj.phaseName} (+${minuteDiff} menit jalan inti dibanding sesi sebelumnya).`;
+            } else {
+                autoBadgeText = `Pemantapan Fase • ${tierObj.totalMinutes} Menit`;
+                autoBadgeStyle = 'bg-amber-100 text-amber-900 border-amber-200';
+                autoReason = `Memantapkan ritme ${tierObj.phaseName} (${tierObj.totalMinutes} menit). Tandai "Napas Nyaman" setelah selesai untuk membuka kenaikan durasi berikutnya.`;
+            }
+
+            return {
+                sessionNumber,
+                tierObj,
+                effectiveTier,
+                autoBadgeText,
+                autoBadgeStyle,
+                autoReason
+            };
+        }
+
+        function generateDaysConfig() {
+            const configs = [];
+            const defaultRotations = [
+                { sar: 'sar-1', sp: 'sp-1', ms: 'ms-1', ss: 'ss-1', mm: 'mm-1' },
+                { sar: 'sar-2', sp: 'sp-2', ms: 'ms-2', ss: 'ss-2', mm: 'mm-2' },
+                { sar: 'sar-3', sp: 'sp-3', ms: 'ms-3', ss: 'ss-3', mm: 'mm-3' },
+                { sar: 'sar-4', sp: 'sp-4', ms: 'ms-4', ss: 'ss-4', mm: 'mm-4' },
+                { sar: 'sar-5', sp: 'sp-5', ms: 'ms-5', ss: 'ss-5', mm: 'mm-5' },
+                { sar: 'sar-6', sp: 'sp-6', ms: 'ms-6', ss: 'ss-6', mm: 'mm-6' },
+                { sar: 'sar-7', sp: 'sp-7', ms: 'ms-7', ss: 'ss-7', mm: 'mm-7' },
+                { sar: 'sar-8', sp: 'sp-8', ms: 'ms-8', ss: 'ss-8', mm: 'mm-8' },
+                { sar: 'sar-9', sp: 'sp-9', ms: 'ms-9', ss: 'ss-9', mm: 'mm-9' },
+                { sar: 'sar-10', sp: 'sp-10', ms: 'ms-10', ss: 'ss-10', mm: 'mm-10' }
+            ];
+
+            for (let day = 1; day <= 30; day++) {
+                const weekNum = getWeekNumber(day);
+                // Pure alternating schedule: Odd days = Treadmill (15 sessions), Even days = Rest (15 days)
+                const isTreadmillDay = day % 2 === 1;
+                const rot = defaultRotations[(day - 1) % defaultRotations.length];
+
+                const slots = [];
+                if (day === 1) {
+                    slots.push({ id: 'sarapan', type: 'meal', category: 'sarapan', time: '08.50 – 09.15', title: 'Sarapan', defaultMealId: rot.sar, hasMed: true });
+                } else {
+                    slots.push({ id: 'sarapan', type: 'meal', category: 'sarapan', time: '07.30 – 08.30', title: 'Sarapan', defaultMealId: rot.sar, hasMed: true });
+                    slots.push({ id: 'selingan_pagi', type: 'meal', category: 'selingan_pagi', time: '10.30', title: 'Selingan Pagi', defaultMealId: rot.sp, hasMed: false });
+                }
+
+                slots.push({ id: 'makan_siang', type: 'meal', category: 'makan_siang', time: '12.30 – 13.00', title: 'Makan Siang', defaultMealId: rot.ms, hasMed: true });
+                slots.push({ id: 'selingan_sore', type: 'meal', category: 'selingan_sore', time: '16.00 – 16.15', title: 'Selingan Sore', defaultMealId: rot.ss, hasMed: false });
+
+                if (isTreadmillDay) {
+                    const sessionIndex = (day + 1) / 2;
+                    slots.push({
+                        id: 'exercise',
+                        type: 'exercise',
+                        isTreadmill: true,
+                        sessionIndex,
+                        time: '16.45 (atau 30–60 mnt setelah makan)'
+                    });
+                } else {
+                    const prevSession = day / 2;
+                    const nextSession = prevSession + 1;
+                    slots.push({
+                        id: 'exercise',
+                        type: 'exercise',
+                        isTreadmill: false,
+                        time: '16.45 (Hari Jeda Latihan)',
+                        title: 'Hari Istirahat / Pemulihan Otot & Pernapasan',
+                        phases: [
+                            { label: 'Jeda Selang-Seling Konsisten', detail: `Hari genap dijadwalkan khusus untuk memulihkan otot kaki dan sendi setelah Treadmill Sesi ${prevSession} kemarin${day < 30 ? `, sebelum masuk ke Sesi ${nextSession} besok (Hari ke-${day + 1})` : ''}.` },
+                            { label: 'Aktivitas Ringan Opsional', detail: 'Boleh peregangan ringan 5–10 menit atau jalan santai biasa di dalam rumah tanpa memaksakan kecepatan.' }
+                        ],
+                        safetyNote: 'Pemulihan otot yang cukup mencegah sesak napas dan nyeri lutut. Fokus menjaga urutan makan serat-protein-karbo dan minum 8 gelas air putih.'
+                    });
+                }
+
+                slots.push({ id: 'makan_malam', type: 'meal', category: 'makan_malam', time: '19.00 – 19.30', title: 'Makan Malam', defaultMealId: rot.mm, hasMed: true });
+
+                configs.push({
+                    day,
+                    weekNum,
+                    weekLabel: `Minggu ${weekNum > 3 ? '4+' : weekNum}`,
+                    isTreadmillDay,
+                    fullTitle: `Hari ke-${day}`,
+                    slots
+                });
+            }
+            return configs;
+        }
+
+        const DAYS_CONFIG = generateDaysConfig();
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT (localStorage)
+        // =========================================================================
+        const STORAGE_KEY = 'diet_treadmill_30days_v2';
+
+        function createInitialState() {
+            const days = {};
+            DAYS_CONFIG.forEach(dayObj => {
+                const selectedMeals = {};
+                const checks = {};
+                dayObj.slots.forEach(slot => {
+                    if (slot.type === 'meal') {
+                        selectedMeals[slot.id] = slot.defaultMealId;
+                        checks[slot.id] = false;
+                        if (slot.hasMed) {
+                            checks[slot.id + '_med'] = false;
+                        }
+                    } else if (slot.type === 'exercise') {
+                        checks[slot.id] = false;
+                    }
+                });
+                days[dayObj.day] = {
+                    selectedMeals,
+                    checks,
+                    water: 0,
+                    breathFeedback: null, // null | 'nyaman' | 'sesak'
+                    log: {
+                        glucose: '',
+                        weight: '',
+                        notes: ''
+                    }
+                };
+            });
+            return {
+                activeDay: 1,
+                activeWeek: 1,
+                days
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return createInitialState();
+                const parsed = JSON.parse(raw);
+                const base = createInitialState();
+                base.activeDay = (parsed.activeDay >= 1 && parsed.activeDay <= 30) ? parsed.activeDay : 1;
+                base.activeWeek = getWeekNumber(base.activeDay);
+                for (let d = 1; d <= 30; d++) {
+                    if (parsed.days && parsed.days[d]) {
+                        base.days[d].selectedMeals = { ...base.days[d].selectedMeals, ...parsed.days[d].selectedMeals };
+                        base.days[d].checks = { ...base.days[d].checks, ...parsed.days[d].checks };
+                        base.days[d].water = typeof parsed.days[d].water === 'number' ? parsed.days[d].water : 0;
+                        base.days[d].breathFeedback = parsed.days[d].breathFeedback || null;
+                        if (parsed.days[d].log) {
+                            base.days[d].log = { ...base.days[d].log, ...parsed.days[d].log };
+                        }
+                    }
+                }
+                return base;
+            } catch (e) {
+                console.error('Gagal memuat data tersimpan:', e);
+                return createInitialState();
+            }
+        }
+
+        let appState = loadState();
+        let activeModalContext = null;
+        let resetMode = 'day'; // 'day' | 'all'
+        let toastTimeout = null;
+
+        function saveState(showFeedback = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                if (showFeedback) {
+                    showToast('Progres tersimpan otomatis');
+                }
+            } catch (e) {
+                console.error('Gagal menyimpan data:', e);
+            }
+        }
+
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        // =========================================================================
+        // 4. PROGRESS CALCULATION HELPERS
+        // =========================================================================
+        function getDayStats(dayNum) {
+            const dayData = appState.days[dayNum];
+            const checkKeys = Object.keys(dayData.checks);
+            const totalTasks = checkKeys.length;
+            const completedTasks = checkKeys.filter(k => dayData.checks[k]).length;
+            const percent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+            return { totalTasks, completedTasks, percent };
+        }
+
+        function getOverallStats() {
+            let total = 0;
+            let completed = 0;
+            let completedDaysCount = 0;
+            for (let d = 1; d <= 30; d++) {
+                const s = getDayStats(d);
+                total += s.totalTasks;
+                completed += s.completedTasks;
+                if (s.percent === 100) completedDaysCount++;
+            }
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+            return { percent, completedDaysCount };
+        }
+
+        // =========================================================================
+        // 5. RENDERING FUNCTIONS
+        // =========================================================================
+        function renderWeekFilters() {
+            const container = document.getElementById('week-filters');
+            container.innerHTML = WEEK_GROUPS.map(wg => {
+                const isSelected = appState.activeWeek === wg.week;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectWeek(${wg.week})"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                            isSelected
+                                ? 'bg-blue-700 text-white border-blue-700 shadow-xs'
+                                : 'bg-gray-50 text-slate-600 border-gray-200 hover:border-blue-400 hover:text-blue-800'
+                        }"
+                    >
+                        ${wg.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderDayTabs() {
+            renderWeekFilters();
+            const weekGroup = WEEK_GROUPS.find(wg => wg.week === appState.activeWeek) || WEEK_GROUPS[0];
+            const daysInWeek = DAYS_CONFIG.filter(d => d.day >= weekGroup.start && d.day <= weekGroup.end);
+
+            const container = document.getElementById('day-tabs');
+            container.innerHTML = daysInWeek.map(dayObj => {
+                const isActive = appState.activeDay === dayObj.day;
+                const stats = getDayStats(dayObj.day);
+                const isDone = stats.percent === 100;
+                const treadmillInfo = dayObj.isTreadmillDay ? getComputedTreadmillForDay(dayObj.day) : null;
+
+                return `
+                    <button
+                        id="day-pill-${dayObj.day}"
+                        type="button"
+                        onclick="selectDay(${dayObj.day})"
+                        class="flex-shrink-0 min-w-[96px] sm:min-w-[104px] px-3 py-2.5 rounded-2xl border text-left transition-all ${
+                            isActive
+                                ? 'bg-blue-700 text-white border-blue-700 shadow-sm ring-2 ring-blue-500/30'
+                                : 'bg-white text-slate-700 border-gray-200 hover:border-blue-400 hover:bg-gray-50'
+                        }"
+                    >
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold">Hari ke-${dayObj.day}</span>
+                            ${
+                                isDone
+                                    ? `<span class="inline-flex items-center justify-center w-4 h-4 rounded-full ${isActive ? 'bg-white text-blue-700' : 'bg-blue-100 text-blue-700'} text-[10px] font-bold">✓</span>`
+                                    : `<span class="text-[10px] font-semibold ${isActive ? 'text-blue-100' : 'text-slate-400'}">${stats.percent}%</span>`
+                            }
+                        </div>
+                        <div class="text-[10px] mt-0.5 truncate ${isActive ? 'text-blue-100' : 'text-slate-500'}">
+                            ${dayObj.isTreadmillDay ? `🏃‍♀️ ${treadmillInfo.tierObj.totalMinutes} Mnt` : '🧘‍♀️ Istirahat'}
+                        </div>
+                        <div class="w-full h-1 mt-1.5 rounded-full overflow-hidden ${isActive ? 'bg-blue-900/50' : 'bg-gray-100'}">
+                            <div class="h-full rounded-full ${isActive ? 'bg-blue-300' : 'bg-blue-500'}" style="width: ${stats.percent}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // Update Prev / Next buttons
+            document.getElementById('prev-day-btn').disabled = appState.activeDay <= 1;
+            document.getElementById('next-day-btn').disabled = appState.activeDay >= 30;
+        }
+
+        function renderActiveDay() {
+            const dayNum = appState.activeDay;
+            const dayConfig = DAYS_CONFIG.find(d => d.day === dayNum);
+            const dayState = appState.days[dayNum];
+            const stats = getDayStats(dayNum);
+
+            // Header & Progress
+            document.getElementById('active-day-title').textContent = dayConfig.fullTitle;
+            document.getElementById('active-week-tag').textContent = dayConfig.weekLabel;
+            const badgeEl = document.getElementById('active-day-badge');
+
+            if (dayConfig.isTreadmillDay) {
+                const tm = getComputedTreadmillForDay(dayNum);
+                badgeEl.textContent = `Sesi ${tm.sessionNumber} • Treadmill ${tm.tierObj.totalMinutes} Mnt`;
+                badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800';
+                document.getElementById('active-day-subtitle').textContent = dayNum === 1
+                    ? 'Mulai pukul 08.50 WIB • Hari Ganjil (Jadwal Treadmill Sesi 1 — 20 Menit)'
+                    : `Hari Ganjil • ${tm.tierObj.phaseName} (${tm.tierObj.totalMinutes} menit)`;
+            } else {
+                badgeEl.textContent = 'Hari Istirahat Otot';
+                badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800';
+                document.getElementById('active-day-subtitle').textContent = `Hari Genap • Jeda pemulihan otot & napas di antara sesi treadmill`;
+            }
+
+            document.getElementById('daily-completed-count').textContent = stats.completedTasks;
+            document.getElementById('daily-total-count').textContent = stats.totalTasks;
+            document.getElementById('daily-progress-percent').textContent = `${stats.percent}%`;
+            document.getElementById('daily-progress-bar').style.width = `${stats.percent}%`;
+
+            // Overall 30-day progress
+            const overall = getOverallStats();
+            document.getElementById('overall-progress-text').textContent = `${overall.percent}%`;
+            document.getElementById('overall-progress-bar').style.width = `${overall.percent}%`;
+            document.getElementById('overall-days-completed').textContent = `${overall.completedDaysCount} / 30 hari tuntas`;
+
+            // Show Milestone Evaluation Banner on Days 7, 14, 21, 28, 30
+            const evalCard = document.getElementById('milestone-evaluation-card');
+            if ([7, 14, 21, 28, 30].includes(dayNum)) {
+                evalCard.classList.remove('hidden');
+                const titleEl = document.getElementById('milestone-title');
+                const listEl = document.getElementById('milestone-list');
+                if (dayNum === 30) {
+                    titleEl.innerHTML = '<span>🎉</span> Evaluasi Akhir Program 30 Hari';
+                    listEl.innerHTML = `
+                        <li><strong>Cek Gula Darah Puasa &amp; HbA1c (Jika Jadwal Kontrol):</strong> Bandingkan gula darah puasa terbaru dengan angka awal <strong>189 mg/dL</strong> untuk dikonsultasikan dengan dokter Anda.</li>
+                        <li><strong>Evaluasi Penurunan Berat Badan:</strong> Catat perubahan dari berat awal <strong>74 kg</strong> dan lingkar pinggang Anda.</li>
+                        <li><strong>Kebiasaan Baru Terbentuk:</strong> Pertahankan pola makan urutan serat-protein-karbo, konsumsi Glucophage 500 mg tepat waktu, dan pola olahraga selang-seling.</li>
+                    `;
+                } else {
+                    const weekCompleted = dayNum / 7;
+                    titleEl.innerHTML = `<span>📋</span> Evaluasi Akhir Minggu ke-${weekCompleted} (Besok Pagi)`;
+                    listEl.innerHTML = `
+                        <li><strong>Cek Gula Darah Puasa Pagi:</strong> Periksa setelah puasa 8–10 jam semalaman (hanya minum air putih) untuk memantau tren penurunan dari <strong>189 mg/dL</strong>.</li>
+                        <li><strong>Timbang Berat Badan Mingguan:</strong> Lakukan pagi hari setelah buang air kecil dan sebelum sarapan dengan pakaian ringan.</li>
+                        <li><strong>Transisi Aman Antar Minggu:</strong> Sesuai jadwal selang-seling, jika hari ini Anda treadmill, besok otomatis hari istirahat sehingga tidak pernah latihan 2 hari berturut-turut.</li>
+                    `;
+                }
+            } else {
+                evalCard.classList.add('hidden');
+            }
+
+            // Render Slots
+            const listContainer = document.getElementById('checklist-container');
+            listContainer.innerHTML = dayConfig.slots.map(slot => {
+                if (slot.type === 'meal') {
+                    return renderMealSlotCard(dayNum, slot, dayState);
+                } else {
+                    return renderExerciseSlotCard(dayNum, slot, dayState);
+                }
+            }).join('');
+
+            // Render Water Glasses & Daily Log
+            renderWaterTracker(dayNum, dayState.water);
+            document.getElementById('input-glucose').value = dayState.log.glucose || '';
+            document.getElementById('input-weight').value = dayState.log.weight || '';
+            document.getElementById('input-notes').value = dayState.log.notes || '';
+        }
+
+        function renderMealSlotCard(dayNum, slot, dayState) {
+            const selectedId = dayState.selectedMeals[slot.id];
+            const options = MEAL_BANK[slot.category] || [];
+            const meal = options.find(m => m.id === selectedId) || options[0];
+
+            const isMealChecked = !!dayState.checks[slot.id];
+            const isMedChecked = slot.hasMed ? !!dayState.checks[slot.id + '_med'] : true;
+            const isAllDone = isMealChecked && isMedChecked;
+
+            return `
+                <article class="check-card bg-white rounded-2xl p-4 sm:p-5 shadow-sm border ${isAllDone ? 'completed border-blue-300' : 'border-gray-200'}">
+                    <!-- Top Row: Time + Title + Change Menu Button -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-800 text-xs font-bold tabular-nums">
+                                ${slot.time}
+                            </span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-800">${slot.title}</h3>
+                        </div>
+
+                        <button
+                            type="button"
+                            onclick="openMealModal(${dayNum}, '${slot.id}', '${slot.category}', '${slot.title}', '${slot.time}')"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors"
+                        >
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                            Ganti Menu (${options.length} Opsi)
+                        </button>
+                    </div>
+
+                    ${slot.hasMed ? `
+                        <div class="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-800 border border-slate-200/70 text-[11px] font-medium">
+                            <span>🥗</span>
+                            <span>Urutan makan: <strong>Sayur</strong> → <strong>Lauk Protein</strong> → <strong>Karbohidrat terakhir</strong></span>
+                        </div>
+                    ` : ''}
+
+                    <!-- Meal Main Checkbox -->
+                    <label class="mt-3 flex items-start gap-3 cursor-pointer select-none group">
+                        <input
+                            type="checkbox"
+                            ${isMealChecked ? 'checked' : ''}
+                            onchange="toggleCheck(${dayNum}, '${slot.id}')"
+                            class="mt-1 w-5 h-5 rounded-md border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                        />
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm sm:text-base font-bold ${isMealChecked ? 'line-through text-slate-400' : 'text-slate-800 group-hover:text-blue-800'} transition-colors">
+                                    ${meal.name}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gray-100 text-gray-700">
+                                    ${meal.tag}
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                ${meal.portion}
+                            </p>
+                            <div class="mt-2 inline-flex items-start gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50/80 border border-rose-100 text-[11px] sm:text-xs text-rose-800">
+                                <span>🌶️</span>
+                                <span>${meal.spicyTip}</span>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Mandatory Glucophage Sub-Checkbox for Heavy Meals -->
+                    ${slot.hasMed ? `
+                        <div class="mt-3.5 pt-3 border-t border-dashed border-gray-200">
+                            <label class="flex items-center gap-3 p-2.5 rounded-xl cursor-pointer select-none transition-colors ${
+                                isMedChecked
+                                    ? 'bg-blue-100/70 border border-blue-300'
+                                    : 'bg-amber-50/90 hover:bg-amber-100/70 border border-amber-200'
+                            }">
+                                <input
+                                    type="checkbox"
+                                    ${isMedChecked ? 'checked' : ''}
+                                    onchange="toggleCheck(${dayNum}, '${slot.id}_med')"
+                                    class="w-5 h-5 rounded-md border-amber-400 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                />
+                                <div class="flex-1 flex flex-wrap items-center justify-between gap-1">
+                                    <span class="text-xs sm:text-sm font-bold ${isMedChecked ? 'text-blue-900 line-through' : 'text-amber-900'}">
+                                        💊 Minum Glucophage 500 mg segera setelah makan berat
+                                    </span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                                        isMedChecked ? 'bg-blue-600 text-white' : 'bg-amber-200 text-amber-900'
+                                    }">
+                                        ${isMedChecked ? 'Sudah Diminum' : 'Wajib Setelah Makan'}
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                    ` : ''}
+                </article>
+            `;
+        }
+
+        function renderExerciseSlotCard(dayNum, slot, dayState) {
+            const isChecked = !!dayState.checks[slot.id];
+
+            if (!slot.isTreadmill) {
+                return `
+                    <article class="check-card rounded-2xl p-4 sm:p-5 shadow-sm border ${
+                        isChecked ? 'completed border-blue-300' : 'bg-white border-gray-200'
+                    }">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-bold tabular-nums">
+                                    ${slot.time}
+                                </span>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-1.5">
+                                    <span>🧘‍♀️</span>
+                                    <span>${slot.title}</span>
+                                </h3>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">
+                                Hari Genap • Istirahat Otot
+                            </span>
+                        </div>
+
+                        <label class="mt-3 flex items-start gap-3 cursor-pointer select-none group">
+                            <input
+                                type="checkbox"
+                                ${isChecked ? 'checked' : ''}
+                                onchange="toggleCheck(${dayNum}, '${slot.id}')"
+                                class="mt-1 w-5 h-5 rounded-md border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                            />
+                            <div class="flex-1 space-y-2">
+                                <div class="text-xs sm:text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                                    Tandai sesi pemulihan hari ini selesai
+                                </div>
+
+                                <ul class="space-y-1.5 bg-white/80 rounded-xl p-3 border border-slate-200/70 text-xs sm:text-sm">
+                                    ${slot.phases.map(p => `
+                                        <li class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                                            <span class="font-bold text-blue-800 whitespace-nowrap">• ${p.label}:</span>
+                                            <span class="text-slate-600">${p.detail}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+
+                                <div class="flex items-start gap-2 p-2.5 rounded-xl bg-sky-50 text-sky-900 border border-sky-100 text-xs">
+                                    <span class="text-sm">💡</span>
+                                    <p class="leading-relaxed">${slot.safetyNote}</p>
+                                </div>
+                            </div>
+                        </label>
+                    </article>
+                `;
+            }
+
+            // Dynamic Adaptive Treadmill Card for Odd Days
+            const tm = getComputedTreadmillForDay(dayNum);
+            const feedback = dayState.breathFeedback; // null | 'nyaman' | 'sesak'
+
+            return `
+                <article class="check-card rounded-2xl p-4 sm:p-5 shadow-sm border ${
+                    isChecked
+                        ? 'completed border-blue-300'
+                        : 'bg-gradient-to-br from-white to-amber-50/50 border-amber-200'
+                }">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-100">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold tabular-nums">
+                                ${slot.time}
+                            </span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <span>🏃‍♀️</span>
+                                <span>Treadmill Sesi ${tm.sessionNumber} (Total ${tm.tierObj.totalMinutes} Menit)</span>
+                            </h3>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${tm.autoBadgeStyle}">
+                            ${tm.autoBadgeText}
+                        </span>
+                    </div>
+
+                    <!-- Auto-Progression Explanation Banner -->
+                    <div class="mt-2.5 px-3 py-2 rounded-xl bg-white border border-amber-200/80 text-xs text-slate-700 flex items-start gap-2">
+                        <span class="text-sm">📈</span>
+                        <div>
+                            <span class="font-bold text-blue-800">${tm.tierObj.phaseName}:</span>
+                            <span>${tm.autoReason}</span>
+                        </div>
+                    </div>
+
+                    <label class="mt-3 flex items-start gap-3 cursor-pointer select-none group">
+                        <input
+                            type="checkbox"
+                            ${isChecked ? 'checked' : ''}
+                            onchange="toggleCheck(${dayNum}, '${slot.id}')"
+                            class="mt-1 w-5 h-5 rounded-md border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                        />
+                        <div class="flex-1 space-y-2">
+                            <div class="text-xs sm:text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                                Tandai Treadmill Sesi ${tm.sessionNumber} (${tm.tierObj.totalMinutes} menit) selesai dilaksanakan
+                            </div>
+
+                            <ul class="space-y-1.5 bg-white/90 rounded-xl p-3 border border-slate-200/70 text-xs sm:text-sm">
+                                ${tm.tierObj.phases.map(p => `
+                                    <li class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+                                        <span class="font-bold text-blue-800 whitespace-nowrap">• ${p.label}:</span>
+                                        <span class="text-slate-600">${p.detail}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+
+                            <div class="flex items-start gap-2 p-2.5 rounded-xl bg-amber-100/60 text-amber-950 border border-amber-200/70 text-xs">
+                                <span class="text-sm">🛡️</span>
+                                <p class="leading-relaxed">${tm.tierObj.safetyNote}</p>
+                            </div>
+                        </div>
+                    </label>
+
+                    <!-- Post-Treadmill Breathing Self-Evaluation (Controls Automatic Duration Scaling) -->
+                    <div class="mt-3.5 pt-3 border-t border-dashed border-amber-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold text-slate-700">
+                                🫁 Evaluasi Napas Setelah Treadmill (Kalibrasi Durasi Otomatis):
+                            </span>
+                            ${feedback ? `<span class="text-[11px] font-semibold ${feedback === 'nyaman' ? 'text-blue-700' : 'text-rose-700'}">${feedback === 'nyaman' ? 'Siap naik bertahap sesuai jadwal' : 'Durasi sesi berikutnya otomatis ditahan'}</span>` : ''}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                onclick="setBreathFeedback(${dayNum}, 'nyaman')"
+                                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+                                    feedback === 'nyaman'
+                                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                                        : 'bg-white text-slate-700 border-gray-200 hover:border-blue-400 hover:bg-blue-50/60'
+                                }"
+                            >
+                                <span>😊</span>
+                                <span>Napas Nyaman (Talk Test Lancar)</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="setBreathFeedback(${dayNum}, 'sesak')"
+                                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all ${
+                                    feedback === 'sesak'
+                                        ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                                        : 'bg-white text-slate-700 border-gray-200 hover:border-rose-400 hover:bg-rose-50/60'
+                                }"
+                            >
+                                <span>😮‍💨</span>
+                                <span>Agak Sesak / Ngos-ngosan</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderWaterTracker(dayNum, count) {
+            const badge = document.getElementById('water-count-badge');
+            const liters = (count * 0.25).toFixed(2).replace('.00', '').replace('.50', ',5').replace('.25', ',25').replace('.75', ',75');
+            badge.textContent = `${count} / 8 Gelas (${liters} L)`;
+
+            const grid = document.getElementById('water-glasses-grid');
+            let html = '';
+            for (let i = 1; i <= 8; i++) {
+                const filled = i <= count;
+                html += `
+                    <button
+                        type="button"
+                        onclick="setWaterCount(${dayNum}, ${i})"
+                        class="flex flex-col items-center justify-center p-2.5 rounded-2xl border transition-all ${
+                            filled
+                                ? 'bg-sky-500 text-white border-sky-600 shadow-xs scale-[1.02]'
+                                : 'bg-slate-50 text-slate-400 border-slate-200 hover:border-sky-300 hover:bg-sky-50/50'
+                        }"
+                        aria-label="Gelas ke-${i}"
+                    >
+                        <svg class="w-6 h-6 mb-1" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12l-1.5 16.5a2 2 0 01-2 1.5h-5a2 2 0 01-2-1.5L6 3z" />
+                        </svg>
+                        <span class="text-[11px] font-bold">Gelas ${i}</span>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        // =========================================================================
+        // 6. USER INTERACTIONS
+        // =========================================================================
+        function selectWeek(weekNum) {
+            appState.activeWeek = weekNum;
+            const wg = WEEK_GROUPS.find(w => w.week === weekNum);
+            if (wg && (appState.activeDay < wg.start || appState.activeDay > wg.end)) {
+                appState.activeDay = wg.start;
+            }
+            saveState(false);
+            renderDayTabs();
+            renderActiveDay();
+        }
+
+        function selectDay(dayNum) {
+            appState.activeDay = dayNum;
+            appState.activeWeek = getWeekNumber(dayNum);
+            saveState(false);
+            renderDayTabs();
+            renderActiveDay();
+        }
+
+        function stepDay(delta) {
+            const next = appState.activeDay + delta;
+            if (next >= 1 && next <= 30) {
+                selectDay(next);
+                const pill = document.getElementById(`day-pill-${next}`);
+                if (pill) {
+                    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            }
+        }
+
+        function updateDailyLog(field, value) {
+            const dayNum = appState.activeDay;
+            appState.days[dayNum].log[field] = value;
+            saveState(false);
+        }
+
+        function toggleCheck(dayNum, checkKey) {
+            appState.days[dayNum].checks[checkKey] = !appState.days[dayNum].checks[checkKey];
+            saveState(true);
+            renderDayTabs();
+            renderActiveDay();
+        }
+
+        function setBreathFeedback(dayNum, status) {
+            const current = appState.days[dayNum].breathFeedback;
+            appState.days[dayNum].breathFeedback = (current === status) ? null : status;
+            // Automatically check the exercise box when feedback is chosen
+            if (appState.days[dayNum].breathFeedback) {
+                appState.days[dayNum].checks['exercise'] = true;
+            }
+            saveState(false);
+            renderDayTabs();
+            renderActiveDay();
+
+            if (appState.days[dayNum].breathFeedback === 'nyaman') {
+                showToast('Napas nyaman! Kenaikan durasi otomatis aktif.', '😊');
+            } else if (appState.days[dayNum].breathFeedback === 'sesak') {
+                showToast('Durasi treadmill sesi berikutnya otomatis ditahan.', '🛡️');
+            }
+        }
+
+        function openScheduleModal() {
+            const grid = document.getElementById('schedule-overview-grid');
+            grid.innerHTML = DAYS_CONFIG.map(d => {
+                const isActive = d.day === appState.activeDay;
+                const stats = getDayStats(d.day);
+                if (d.isTreadmillDay) {
+                    const tm = getComputedTreadmillForDay(d.day);
+                    return `
+                        <button
+                            type="button"
+                            onclick="jumpToDayFromOverview(${d.day})"
+                            class="p-2.5 rounded-xl border text-left transition-all ${
+                                isActive
+                                    ? 'bg-blue-700 text-white border-blue-700'
+                                    : 'bg-amber-50/60 border-amber-200 hover:border-blue-400'
+                            }"
+                        >
+                            <div class="flex items-center justify-between font-extrabold">
+                                <span>Hari ke-${d.day}</span>
+                                <span>${stats.percent === 100 ? '✅' : `Sesi ${tm.sessionNumber}`}</span>
+                            </div>
+                            <div class="mt-1 font-semibold ${isActive ? 'text-blue-100' : 'text-amber-900'}">
+                                🏃‍♀️ Treadmill ${tm.tierObj.totalMinutes} Mnt
+                            </div>
+                            <div class="text-[10px] mt-0.5 ${isActive ? 'text-blue-200' : 'text-slate-500'}">
+                                ${tm.tierObj.phaseName}
+                            </div>
+                        </button>
+                    `;
+                } else {
+                    return `
+                        <button
+                            type="button"
+                            onclick="jumpToDayFromOverview(${d.day})"
+                            class="p-2.5 rounded-xl border text-left transition-all ${
+                                isActive
+                                    ? 'bg-blue-700 text-white border-blue-700'
+                                    : 'bg-sky-50/60 border-sky-200 hover:border-blue-400'
+                            }"
+                        >
+                            <div class="flex items-center justify-between font-extrabold">
+                                <span>Hari ke-${d.day}</span>
+                                <span>${stats.percent === 100 ? '✅' : 'Jeda'}</span>
+                            </div>
+                            <div class="mt-1 font-semibold ${isActive ? 'text-blue-100' : 'text-sky-900'}">
+                                🧘‍♀️ Istirahat Otot
+                            </div>
+                            <div class="text-[10px] mt-0.5 ${isActive ? 'text-blue-200' : 'text-slate-500'}">
+                                Pemulihan &amp; Pola Makan
+                            </div>
+                        </button>
+                    `;
+                }
+            }).join('');
+
+            const modal = document.getElementById('schedule-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeScheduleModal() {
+            const modal = document.getElementById('schedule-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function jumpToDayFromOverview(dayNum) {
+            closeScheduleModal();
+            selectDay(dayNum);
+        }
+
+        function setWaterCount(dayNum, clickedIndex) {
+            const current = appState.days[dayNum].water;
+            // If clicking the exact last filled glass, toggle it off (decrement by 1)
+            appState.days[dayNum].water = (current === clickedIndex) ? clickedIndex - 1 : clickedIndex;
+            saveState(true);
+            renderActiveDay();
+        }
+
+        function toggleGoldenRules() {
+            const content = document.getElementById('golden-rules-content');
+            const chevron = document.getElementById('rules-chevron');
+            const isHidden = content.classList.contains('hidden');
+            if (isHidden) {
+                content.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Meal Modal Logic
+        function openMealModal(dayNum, slotId, category, title, time) {
+            activeModalContext = { dayNum, slotId, category, title, time };
+            document.getElementById('modal-meal-time').textContent = `${time} WIB`;
+            document.getElementById('modal-meal-title').textContent = `Pilih Alternatif ${title}`;
+
+            const options = MEAL_BANK[category] || [];
+            const currentSelectedId = appState.days[dayNum].selectedMeals[slotId];
+
+            const listEl = document.getElementById('modal-options-list');
+            listEl.innerHTML = options.map((opt, idx) => {
+                const isSelected = opt.id === currentSelectedId;
+                return `
+                    <button
+                        type="button"
+                        onclick="chooseMealOption('${opt.id}')"
+                        class="w-full text-left p-3.5 rounded-2xl border transition-all ${
+                            isSelected
+                                ? 'bg-blue-50 border-blue-500 ring-2 ring-blue-500/20'
+                                : 'bg-white border-gray-200 hover:border-blue-400 hover:bg-gray-50/60'
+                        }"
+                    >
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold ${
+                                    isSelected ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-700'
+                                }">
+                                    ${idx + 1}
+                                </span>
+                                <span class="text-sm font-bold text-slate-800">${opt.name}</span>
+                            </div>
+                            ${isSelected ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600 text-white shrink-0">Terpilih</span>' : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1.5 pl-8 leading-relaxed">${opt.portion}</p>
+                        <div class="mt-2 pl-8 flex items-center gap-1.5 text-[11px] text-rose-700 font-medium">
+                            <span>🌶️</span>
+                            <span>${opt.spicyTip}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('meal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function chooseMealOption(mealId) {
+            if (!activeModalContext) return;
+            const { dayNum, slotId } = activeModalContext;
+            appState.days[dayNum].selectedMeals[slotId] = mealId;
+            saveState(false);
+            showToast('Menu berhasil diganti', '🍽️');
+            closeMealModal();
+            renderActiveDay();
+        }
+
+        function closeMealModal() {
+            const modal = document.getElementById('meal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeModalContext = null;
+        }
+
+        // Reset Confirmation Modal ('day' or 'all')
+        function openConfirmModal(mode) {
+            resetMode = mode;
+            const titleEl = document.getElementById('confirm-modal-title');
+            const descEl = document.getElementById('confirm-modal-desc');
+            const btnEl = document.getElementById('confirm-modal-action-btn');
+
+            if (mode === 'all') {
+                titleEl.textContent = 'Reset Semua Progres 30 Hari?';
+                descEl.innerHTML = 'Seluruh tanda centang, pilihan menu, tracker hidrasi, dan catatan harian dari <strong>Hari ke-1 sampai Hari ke-30</strong> akan dikosongkan ke pengaturan awal.';
+                btnEl.textContent = 'Ya, Reset Semua';
+            } else {
+                titleEl.textContent = 'Reset Checklist Hari Ini?';
+                descEl.innerHTML = `Semua tanda centang makanan, obat Glucophage, treadmill, gelas air, dan catatan pada <strong>Hari ke-${appState.activeDay}</strong> akan dikosongkan kembali.`;
+                btnEl.textContent = 'Ya, Reset Hari Ini';
+            }
+
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeReset() {
+            if (resetMode === 'all') {
+                appState = createInitialState();
+                saveState(false);
+                closeConfirmModal();
+                renderDayTabs();
+                renderActiveDay();
+                showToast('Semua progres 30 hari di-reset', '🔄');
+            } else {
+                const dayNum = appState.activeDay;
+                const dayData = appState.days[dayNum];
+                Object.keys(dayData.checks).forEach(k => {
+                    dayData.checks[k] = false;
+                });
+                dayData.water = 0;
+                dayData.breathFeedback = null;
+                dayData.log = { glucose: '', weight: '', notes: '' };
+                saveState(false);
+                closeConfirmModal();
+                renderDayTabs();
+                renderActiveDay();
+                showToast(`Checklist Hari ke-${dayNum} di-reset`, '🔄');
+            }
+        }
+
+        // Close modals on backdrop click
+        document.getElementById('meal-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'meal-modal') closeMealModal();
+        });
+        document.getElementById('confirm-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirm-modal') closeConfirmModal();
+        });
+        document.getElementById('schedule-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'schedule-modal') closeScheduleModal();
+        });
+
+        // Initial Render
+        renderDayTabs();
+        renderActiveDay();
+    </script>
+</body>
+</html>
